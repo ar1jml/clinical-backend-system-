@@ -18,6 +18,16 @@ Features
 
 ---
 
+API Documentation
+
+The OpenAPI schema and interactive documentation are available when the development server is running:
+
+- Swagger UI: `http://127.0.0.1:8000/api/docs/`
+- ReDoc: `http://127.0.0.1:8000/api/redoc/`
+- OpenAPI schema: `http://127.0.0.1:8000/api/schema/`
+
+---
+
  🛠️ Tech Stack
 
 - Python
