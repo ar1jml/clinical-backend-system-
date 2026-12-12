@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'rest_framework',
+    'drf_spectacular',
+
     'accounts',
     'patients',
     'records',
@@ -121,6 +123,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 REST_FRAMEWORK = {
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.TokenAuthentication",
     ],
@@ -132,3 +135,9 @@ REST_FRAMEWORK = {
 INSTALLED_APPS += [
     'rest_framework.authtoken',
 ]
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Clinical Management API",
+    "DESCRIPTION": "API documentation for patient management and medical records.",
+    "VERSION": "1.0.0",
+}
