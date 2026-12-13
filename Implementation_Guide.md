@@ -62,6 +62,19 @@ python manage.py spectacular --validate
 
 Patient routes are currently public. Medical-record routes require a token, but the current querysets are not scoped to the logged-in user. Review the access policy before using real patient data.
 
+## Response codes
+
+| Status | When it is returned |
+| --- | --- |
+| `200 OK` | Successful list or retrieve requests, successful `PUT` or `PATCH` updates, and successful login. |
+| `201 Created` | Successful account registration or resource creation. |
+| `204 No Content` | Successful resource deletion. |
+| `400 Bad Request` | Request data fails serializer validation, or login credentials are missing or invalid. |
+| `401 Unauthorized` | A medical-record request has no token or an invalid token. Send a valid token in the `Authorization: Token YOUR_TOKEN_HERE` header. |
+| `404 Not Found` | A detail request targets a patient or medical record that does not exist. |
+
+These are the current Django REST Framework responses for the routes above. Patient routes are public, so they do not require a token; medical-record routes use token authentication.
+
 ## Request examples
 
 ### Register
