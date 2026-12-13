@@ -38,7 +38,7 @@ This backend exposes REST endpoints for account registration and login, patient 
 - [ ] Apply migrations and verify the deployment and recovery process.
 - [ ] Configure HTTPS, monitoring, and application log retention.
 
-## API flow
+## Product flow
 
 1. Register an account.
 2. Log in to receive an authentication token.
@@ -89,6 +89,16 @@ python manage.py runserver
 ```
 
 The API will be available at `http://127.0.0.1:8000/`.
+
+### Production server
+
+For Linux-based deployments, configure production settings, apply migrations, then start with Gunicorn:
+
+```bash
+gunicorn config.wsgi:application --bind 0.0.0.0:8000
+```
+
+Gunicorn does not support Windows. Use `python manage.py runserver` for local development on Windows.
 
 ## Documentation
 
@@ -143,16 +153,6 @@ Authorization: Token YOUR_TOKEN_HERE
   "notes": "Optional notes"
 }
 ```
-
-## Deployment
-
-Gunicorn is included for Linux-based deployments. After configuring production settings and applying migrations, start the application with:
-
-```bash
-gunicorn config.wsgi:application --bind 0.0.0.0:8000
-```
-
-Gunicorn does not support Windows; use `python manage.py runserver` for local development on Windows. Do not deploy with the development settings unchanged.
 
 ## License
 
