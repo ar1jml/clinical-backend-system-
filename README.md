@@ -102,7 +102,13 @@ Gunicorn does not support Windows. Use `python manage.py runserver` for local de
 
 ## Documentation
 
-Start the server, then open:
+Project documentation:
+
+- [Product Requirements Document](./PRD.md) - Scope, capabilities, and production readiness.
+- [Implementation Guide](./Implementation_Guide.md) - Setup, endpoint usage, checks, and deployment.
+- [Technical Architecture](./Technical_Architecture.md) - Components, data model, routes, and access rules.
+
+Start the server to open the interactive API references:
 
 - Swagger UI: `http://127.0.0.1:8000/api/docs/`
 - ReDoc: `http://127.0.0.1:8000/api/redoc/`
