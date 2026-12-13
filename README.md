@@ -1,253 +1,162 @@
 # Clinical Management API
 
-### Patient and medical-record management through a Django REST API.
+**Patient and medical-record management through a Django REST API**
 
-Built with Django REST Framework, this backend provides user registration, token login, patient management, medical records, and interactive API documentation.
+The Clinical Management API provides account registration, token login, patient management, medical records, and interactive API documentation.
 
-![Python](https://img.shields.io/badge/Python-Backend-3776AB?logo=python&logoColor=white)
-![Django REST Framework](https://img.shields.io/badge/API-Django%20REST-092E20?logo=django&logoColor=white)
-![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Django](https://img.shields.io/badge/Backend-Django%206.0.2-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![Django REST Framework](https://img.shields.io/badge/API-Django%20REST%20Framework-A30000)](https://www.django-rest-framework.org/)
+[![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+
+---
 
 ## Overview
 
-The Clinical Management API is a backend service for managing patients and their medical records. It exposes REST endpoints, uses token authentication for protected operations, and publishes an OpenAPI schema for exploring the API.
+This backend exposes REST endpoints for account registration and login, patient records, and medical records. Token authentication is enabled for medical-record operations. Swagger UI, ReDoc, and an OpenAPI schema are included for exploring the API.
 
-## Features
+### Implemented capabilities
 
-- User Registration
-- User Login
-- Token Authentication
-- Patient CRUD (Create, Read, Update, Delete)
-- Medical Records CRUD
-- OpenAPI schema with Swagger UI and ReDoc
+- User registration and token login
+- Patient create, read, update, and delete operations
+- Medical-record create, read, update, and delete operations
+- OpenAPI 3 schema with Swagger UI and ReDoc
+- SQLite database for local development
+
+### Current boundaries
+
+- Patient endpoints currently allow unauthenticated access.
+- Medical-record endpoints require a token, but records are not scoped to individual users.
+- SQLite is the configured database; production deployments need persistent storage and backups.
+- Development settings are not production-ready. Configure a private `SECRET_KEY`, disable `DEBUG`, and set `ALLOWED_HOSTS` before deployment.
+
+## Remaining before production launch
+
+- [ ] Define and verify authentication, authorization, and patient-data access rules.
+- [ ] Configure production secrets, `DEBUG = False`, and deployment-specific `ALLOWED_HOSTS`.
+- [ ] Select and configure a production database with persistent storage and tested backups.
+- [ ] Apply migrations and verify the deployment and recovery process.
+- [ ] Configure HTTPS, monitoring, and application log retention.
+
+## API flow
+
+1. Register an account.
+2. Log in to receive an authentication token.
+3. Use the patient endpoints to create or manage patient information.
+4. Send the token when accessing medical-record endpoints.
+5. Explore endpoint schemas and requests in Swagger UI or ReDoc.
+
+## Technology
+
+| Area | Technology |
+| --- | --- |
+| Runtime | Python 3.12+ |
+| Backend | Django 6.0.2 |
+| REST API | Django REST Framework 3.16.1 |
+| API documentation | drf-spectacular 0.30.0, OpenAPI 3 |
+| Authentication | Django REST Framework token authentication |
+| Database | SQLite |
+| WSGI server | Gunicorn |
+
+## Quick start
+
+Clone the repository and create a virtual environment:
+
+```bash
+git clone https://github.com/ar1jml/clinical-backend-system-.git
+cd clinical-backend-system-
+python -m venv .venv
+```
+
+Activate the environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux, use:
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies, apply migrations, and start the development server:
+
+```bash
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+The API will be available at `http://127.0.0.1:8000/`.
 
 ## Documentation
 
-Start the development server to access the interactive API references:
+Start the server, then open:
 
 - Swagger UI: `http://127.0.0.1:8000/api/docs/`
 - ReDoc: `http://127.0.0.1:8000/api/redoc/`
 - OpenAPI schema: `http://127.0.0.1:8000/api/schema/`
 
-## Tech Stack
+### API endpoints
 
-- Python
-- Django
-- Django REST Framework
-- SQLite
+| Method | Endpoint | Access |
+| --- | --- | --- |
+| `POST` | `/api/accounts/register/` | Public |
+| `POST` | `/api/accounts/login/` | Public |
+| `GET`, `POST` | `/api/patients/patients/` | Public |
+| `GET`, `PUT`, `PATCH`, `DELETE` | `/api/patients/patients/{id}/` | Public |
+| `GET`, `POST` | `/api/records/records/` | Token required |
+| `GET`, `PUT`, `PATCH`, `DELETE` | `/api/records/records/{id}/` | Token required |
 
-## Installation
+### Authentication
 
-### 1. Clone Repository
+Log in with a username and password to receive a token:
 
-```bash
-git clone https://github.com/ar1jml/clinical-backend-system-.git
-cd clinical-backend-system-
+```http
+POST /api/accounts/login/
+Content-Type: application/json
+
+{
+  "username": "your-username",
+  "password": "your-password"
+}
 ```
 
-### 2. Create and Activate a Virtual Environment
-
-PowerShell:
-
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-```
-
-macOS/Linux:
-
-```bash
-python -m venv venv
-source venv/bin/activate
-```
-
- 3️⃣ Install Dependencies
-
-pip install -r requirements.txt
-
- 4️⃣ Apply Migrations
-
-python manage.py migrate
-
- 5️⃣ Run Server
-
-python manage.py runserver
-
-Server runs at:
-http://127.0.0.1:8000/
-
----
-
-Production Deployment
-
-Gunicorn is included as the WSGI server for Linux-based deployments. Before deploying, configure Django with a private `SECRET_KEY`, set `DEBUG = False`, and define `ALLOWED_HOSTS` for your deployment domain. The current project settings are for local development and are not production-ready.
-
-After configuring production settings and applying migrations, start the application with:
-
-```bash
-gunicorn config.wsgi:application --bind 0.0.0.0:8000
-```
-
-Gunicorn does not support Windows; use `python manage.py runserver` for local development on Windows. This project uses SQLite, so configure persistent storage and backups if deploying it.
-
----
-
-## Authentication
-
-Medical-record endpoints require token authentication. Registration and patient endpoints are currently accessible without a token. Log in to receive a token, then send it to protected endpoints in the `Authorization` header:
-
-1. Register a user.
-2. Log in to receive a token.
-3. Use the token on protected endpoints.
+Send the returned token to medical-record endpoints:
 
 ```http
 Authorization: Token YOUR_TOKEN_HERE
 ```
 
----
+### Create a medical record
 
-## API Examples
-
----
-
-Register
-
-POST  
-http://127.0.0.1:8000/api/accounts/register/
-
-Body → Raw → JSON
-
-{
-  "username": "doctor1",
-  "email": "doctor1@test.com",
-  "password": "123456"
-}
-
-Expected Response:
-
-{
-  "id": 1,
-  "username": "doctor1",
-  "email": "doctor1@test.com"
-}
-
----
- 2️⃣ Login
-
-POST  
-http://127.0.0.1:8000/api/accounts/login/
-
-Body:
-
-{
-  "username": "doctor1",
-  "password": "123456"
-}
-
-Expected Response:
-
-{
-  "token": "your_generated_token_here"
-}
-
-Copy the token.
-
----
-
-3️⃣ Create Patient
-
-POST  
-http://127.0.0.1:8000/api/patients/patients/
-
-Headers:
-
+```http
+POST /api/records/records/
+Content-Type: application/json
 Authorization: Token YOUR_TOKEN_HERE
-
-Body:
-
-{
-  "first_name": "Ahmed",
-  "last_name": "Ali",
-  "date_of_birth": "1998-02-10",
-  "phone": "0912345678",
-  "address": "Addis Ababa"
-}
-
-Expected Response:
-
-{
-  "id": 1,
-  "first_name": "Ahmed",
-  "last_name": "Ali"
-}
-
----
-
- 4️⃣ Create Medical Record
-
-POST  
-http://127.0.0.1:8000/api/records/records/
-
-Headers:
-
-Authorization: Token YOUR_TOKEN_HERE
-
-Body:
 
 {
   "patient": 1,
-  "diagnosis": "Flu",
-  "treatment": "Rest + Paracetamol",
-  "notes": "Mild fever"
+  "diagnosis": "Example diagnosis",
+  "treatment": "Example treatment",
+  "notes": "Optional notes"
 }
+```
 
-Expected Response:
+## Deployment
 
-{
-  "id": 1,
-  "patient": 1,
-  "diagnosis": "Flu"
-}
+Gunicorn is included for Linux-based deployments. After configuring production settings and applying migrations, start the application with:
 
----
+```bash
+gunicorn config.wsgi:application --bind 0.0.0.0:8000
+```
 
- 5️⃣ Get Patients
-
-GET  
-http://127.0.0.1:8000/api/patients/patients/
-
-(Add token in headers)
-
----
-
- 6️⃣ Get Records
-
-GET  
-http://127.0.0.1:8000/api/records/records/
-
-(Add token in headers)
-
----
-7️⃣ Update Patient
-
-PUT  
-http://127.0.0.1:8000/api/patients/patients/1/
-
-(Add token in headers)
-
----
- 8️⃣ Delete Patient
-
-DELETE  
-http://127.0.0.1:8000/api/patients/patients/1/
-
-(Add token in headers)
-
----
+Gunicorn does not support Windows; use `python manage.py runserver` for local development on Windows. Do not deploy with the development settings unchanged.
 
 ## License
 
-No license file is currently included in this repository.
+This repository does not currently include a `LICENSE` file, so usage terms have not been specified.
 
 ---
 
