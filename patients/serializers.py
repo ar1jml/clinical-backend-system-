@@ -4,4 +4,13 @@ from .models import Patient
 class PatientSerializer(serializers.ModelSerializer):
     class Meta:
         model = Patient
-        fields = "__all__"
+        fields = [
+            "id",
+            "first_name",
+            "last_name",
+            "date_of_birth",
+            "phone",
+            "address",
+            "created_at",
+        ]
+        read_only_fields = ["id", "created_at"]
