@@ -25,8 +25,7 @@ This backend exposes REST endpoints for account registration and login, patient 
 
 ### Current boundaries
 
-- Patient endpoints currently allow unauthenticated access.
-- Medical-record endpoints require a token, but records are not scoped to individual users.
+- Patient and medical-record endpoints require authentication and are scoped to the authenticated account.
 - SQLite is the configured database; production deployments need persistent storage and backups.
 - Development settings are not production-ready. Configure a private `SECRET_KEY`, disable `DEBUG`, and set `ALLOWED_HOSTS` before deployment.
 
@@ -120,8 +119,8 @@ Start the server to open the interactive API references:
 | --- | --- | --- |
 | `POST` | `/api/accounts/register/` | Public |
 | `POST` | `/api/accounts/login/` | Public |
-| `GET`, `POST` | `/api/patients/patients/` | Public |
-| `GET`, `PUT`, `PATCH`, `DELETE` | `/api/patients/patients/{id}/` | Public |
+| `GET`, `POST` | `/api/patients/patients/` | Token required |
+| `GET`, `PUT`, `PATCH`, `DELETE` | `/api/patients/patients/{id}/` | Token required |
 | `GET`, `POST` | `/api/records/records/` | Token required |
 | `GET`, `PUT`, `PATCH`, `DELETE` | `/api/records/records/{id}/` | Token required |
 
