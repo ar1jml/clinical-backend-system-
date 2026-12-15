@@ -13,13 +13,16 @@ The Clinical Management API provides account registration, token login, patient 
 
 ## Overview
 
-This backend exposes REST endpoints for account registration and login, patient records, and medical records. Token authentication is enabled for medical-record operations. Swagger UI, ReDoc, and an OpenAPI schema are included for exploring the API.
+This backend exposes REST endpoints for account registration and login, patient records, and medical records. Patient and medical-record operations require token authentication and are restricted to data owned by the authenticated account. Swagger UI, ReDoc, and an OpenAPI schema are included for exploring the API.
 
 ### Implemented capabilities
 
 - User registration and token login
-- Patient create, read, update, and delete operations
+- Registration validates passwords using Django's configured password validators.
+- Patient create, read, update, and delete operations, scoped to the authenticated owner
 - Medical-record create, read, update, and delete operations
+- Medical records can only reference a patient owned by the authenticated account.
+- Patients with medical records cannot be deleted.
 - OpenAPI 3 schema with Swagger UI and ReDoc
 - SQLite database for local development
 
@@ -27,12 +30,13 @@ This backend exposes REST endpoints for account registration and login, patient 
 
 - Patient and medical-record endpoints require authentication and are scoped to the authenticated account.
 - SQLite is the configured database; production deployments need persistent storage and backups.
-- Development settings are not production-ready. Configure a private `SECRET_KEY`, disable `DEBUG`, and set `ALLOWED_HOSTS` before deployment.
+- Ownership currently uses individual user accounts; clinic, organization, role, and consent policies are not implemented.
+- Development settings are not production-ready. Set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, and `DJANGO_ALLOWED_HOSTS` before deployment.
 
 ## Remaining before production launch
 
-- [ ] Define and verify authentication, authorization, and patient-data access rules.
-- [ ] Configure production secrets, `DEBUG = False`, and deployment-specific `ALLOWED_HOSTS`.
+- [ ] Review the account-level ownership model against the intended clinic, organization, role, and consent policies.
+- [ ] Configure production secrets, `DJANGO_DEBUG=False`, and deployment-specific `DJANGO_ALLOWED_HOSTS`.
 - [ ] Select and configure a production database with persistent storage and tested backups.
 - [ ] Apply migrations and verify the deployment and recovery process.
 - [ ] Configure HTTPS, monitoring, and application log retention.
@@ -41,8 +45,8 @@ This backend exposes REST endpoints for account registration and login, patient 
 
 1. Register an account.
 2. Log in to receive an authentication token.
-3. Use the patient endpoints to create or manage patient information.
-4. Send the token when accessing medical-record endpoints.
+3. Send the token when creating or managing patients and medical records.
+4. Each account sees only patients and records that it owns.
 5. Explore endpoint schemas and requests in Swagger UI or ReDoc.
 
 ## Technology
@@ -88,6 +92,18 @@ python manage.py runserver
 ```
 
 The API will be available at `http://127.0.0.1:8000/`.
+
+### Production configuration
+
+The application reads production settings from environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `DJANGO_SECRET_KEY` | Private Django signing key. Always set a unique, securely generated value in production. |
+| `DJANGO_DEBUG` | Set to `False` in production. |
+| `DJANGO_ALLOWED_HOSTS` | Comma-separated hostnames served by this deployment. |
+
+These settings do not configure a production database; the project currently uses SQLite. Configure persistent storage and backups before deployment.
 
 ### Production server
 
@@ -138,7 +154,7 @@ Content-Type: application/json
 }
 ```
 
-Send the returned token to medical-record endpoints:
+Send the returned token to patient and medical-record endpoints:
 
 ```http
 Authorization: Token YOUR_TOKEN_HERE
