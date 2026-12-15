@@ -43,9 +43,9 @@ The current code does not define clinical roles, organization boundaries, or pat
 
 ## Current access rules
 
-- Registration and patient endpoints allow unauthenticated requests.
-- Medical-record endpoints require token authentication.
-- Authenticated users can access the complete medical-record queryset; records are not filtered by user.
+- Registration allows unauthenticated requests.
+- Patient and medical-record endpoints require token authentication.
+- Patient and medical-record data is filtered to the authenticated account.
 - The API documentation endpoints can be opened without an API token.
 
 These are descriptions of current behavior, not recommendations for production access policy.
