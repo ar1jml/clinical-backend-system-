@@ -69,8 +69,8 @@ Deleting a patient cascades to its medical records. The current model does not a
 DRF uses token authentication by default and requires authenticated access unless a view overrides the default permission:
 
 - Registration explicitly allows unauthenticated requests.
-- Patient viewsets explicitly allow unauthenticated requests.
-- Medical-record viewsets use the default `IsAuthenticated` permission.
+- Patient viewsets require authentication and filter by patient owner.
+- Medical-record viewsets require authentication and filter through the owning patient.
 - The login endpoint returns a token after valid credentials are submitted.
 
 Medical-record querysets currently return all records to any authenticated user. Authentication alone does not provide per-user data isolation. This is a production security boundary that requires a product decision and implementation.
