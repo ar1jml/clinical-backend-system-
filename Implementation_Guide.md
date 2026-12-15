@@ -55,12 +55,12 @@ python manage.py spectacular --validate
 | --- | --- | --- |
 | `POST` | `/api/accounts/register/` | Public |
 | `POST` | `/api/accounts/login/` | Public |
-| `GET`, `POST` | `/api/patients/patients/` | Public |
-| `GET`, `PUT`, `PATCH`, `DELETE` | `/api/patients/patients/{id}/` | Public |
+| `GET`, `POST` | `/api/patients/patients/` | Token required |
+| `GET`, `PUT`, `PATCH`, `DELETE` | `/api/patients/patients/{id}/` | Token required |
 | `GET`, `POST` | `/api/records/records/` | Token required |
 | `GET`, `PUT`, `PATCH`, `DELETE` | `/api/records/records/{id}/` | Token required |
 
-Patient routes are currently public. Medical-record routes require a token, but the current querysets are not scoped to the logged-in user. Review the access policy before using real patient data.
+Patient and medical-record routes require a token. Both resource types are scoped to the authenticated account.
 
 ## Response codes
 
@@ -73,7 +73,7 @@ Patient routes are currently public. Medical-record routes require a token, but 
 | `401 Unauthorized` | A medical-record request has no token or an invalid token. Send a valid token in the `Authorization: Token YOUR_TOKEN_HERE` header. |
 | `404 Not Found` | A detail request targets a patient or medical record that does not exist. |
 
-These are the current Django REST Framework responses for the routes above. Patient routes are public, so they do not require a token; medical-record routes use token authentication.
+These are the current Django REST Framework responses for the routes above. Patient and medical-record routes require token authentication.
 
 ## Request examples
 
