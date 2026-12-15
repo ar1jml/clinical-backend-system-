@@ -5,7 +5,7 @@ from django.db import models
 from patients.models import Patient
 
 class MedicalRecord(models.Model):
-    patient = models.ForeignKey(Patient, on_delete=models.CASCADE, related_name="records")
+    patient = models.ForeignKey(Patient, on_delete=models.PROTECT, related_name="records")
     diagnosis = models.TextField()
     treatment = models.TextField()
     notes = models.TextField(blank=True)
