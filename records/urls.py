@@ -2,6 +2,6 @@ from rest_framework.routers import DefaultRouter
 from .views import MedicalRecordViewSet
 
 router = DefaultRouter()
-router.register(r'records', MedicalRecordViewSet)
+router.register(r'records', MedicalRecordViewSet, basename="medical-record")
 
 urlpatterns = router.urls
